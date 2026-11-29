@@ -2,12 +2,13 @@
 
 namespace Sunnysideup\EcommerceGoogleShoppingFeed\Extensions;
 
+use Sunnysideup\Ecommerce\Pages\ProductGroup;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\TextField;
 
 /**
- * @property \Sunnysideup\Ecommerce\Pages\ProductGroup|GoogleShoppingFeedProductGroupExtension $owner
+ * @property ProductGroup|GoogleShoppingFeedProductGroupExtension $owner
  * @property string $GoogleProductCategoryOverride
  */
 class GoogleShoppingFeedProductGroupExtension extends Extension

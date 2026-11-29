@@ -232,8 +232,8 @@ class GoogleShoppingFeedController extends DownloadFile
             '<?xml version="1.0" encoding="UTF-8"?>
                 ' . $this->getSchema() . '
                 <channel>
-                    <title>' . $this->SiteConfig()->Title . '</title>
-                    <description>' . $this->SiteConfig()->Tagline . '</description>
+                    <title>' . htmlspecialchars((string) $this->SiteConfig()->Title) . '</title>
+                    <description>' . htmlspecialchars((string) $this->SiteConfig()->Tagline) . '</description>
                     <link>' . Director::absoluteBaseURL() . '</link>
                 </channel>
             </rss>

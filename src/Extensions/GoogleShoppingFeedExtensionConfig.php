@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sunnysideup\EcommerceGoogleShoppingFeed\Extensions;
 
+use Sunnysideup\Ecommerce\Model\Config\EcommerceDBConfig;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\CurrencyField;
 use SilverStripe\Forms\FieldList;
@@ -11,7 +12,7 @@ use SilverStripe\Forms\FieldList;
 /**
  * Class \Sunnysideup\EcommerceGoogleShoppingFeed\Extensions\GoogleShoppingFeedExtension
  *
- * @property \Sunnysideup\Ecommerce\Model\Config\EcommerceDBConfig|GoogleShoppingFeedExtensionConfig $owner
+ * @property EcommerceDBConfig|GoogleShoppingFeedExtensionConfig $owner
  */
 class GoogleShoppingFeedExtensionConfig extends Extension
 {
