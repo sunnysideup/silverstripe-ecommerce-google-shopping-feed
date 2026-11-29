@@ -24,7 +24,7 @@
   ],
   "require": {
     "silverstripe/framework": "^6.3.10",
-    "sunnysideup/ecommerce": "^33.0",
+    "sunnysideup/ecommerce": "dev-main",
     "sunnysideup/download": "dev-main",
     "tractorcow/silverstripe-autocomplete": "*",
     "silverstripe/recipe-cms": "^6.0",
