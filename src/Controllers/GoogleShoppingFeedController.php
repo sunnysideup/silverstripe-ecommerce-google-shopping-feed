@@ -202,24 +202,20 @@ class GoogleShoppingFeedController extends DownloadFile
     {
         if ($this->useTemplate) {
             return parent::getFileData();
-        } else {
-            $fileName = $this->getFileName();
-            $this->throttleNewFiles($fileName);
-
-            return CachedDownload::inst($fileName, $this->getTitle())
-                ->getData(
-                    function () {
-                        return $this->getDataAsXMLInner($this->getRawDataForGoogleShoppingFeed());
-                    },
-                    $this->getFileName(),
-                );
         }
+        $fileName = $this->getFileName();
+        $this->throttleNewFiles($fileName);
+        return CachedDownload::inst($fileName, $this->getTitle())
+            ->getData(
+                fn() => $this->getDataAsXMLInner($this->getRawDataForGoogleShoppingFeed()),
+                $this->getFileName(),
+            );
     }
 
     private function getDataProviderAPI(): ProductCollectionForGoogleShoppingFeed
     {
         $filter = $this->getGetVars();
-        if (!empty($filter)) {
+        if ($filter !== []) {
             $this->dataProviderAPI->setAdditionalPredeterminedFilters($filter);
         }
         return $this->dataProviderAPI;
@@ -257,9 +253,7 @@ class GoogleShoppingFeedController extends DownloadFile
 
     public function getRawDataForGoogleShoppingFeed(): array
     {
-        if ($this->rawDataForGoogleShoppingFeed === null) {
-            $this->rawDataForGoogleShoppingFeed = $this->getDataProviderAPI()->getArrayFull(null);
-        }
+        $this->rawDataForGoogleShoppingFeed ??= $this->getDataProviderAPI()->getArrayFull(null);
         return $this->rawDataForGoogleShoppingFeed;
     }
 
@@ -312,8 +306,8 @@ class GoogleShoppingFeedController extends DownloadFile
         if (strlen($segment) > self::MAX_SEGMENT_LENGTH) {
             return [];
         }
-        $vars = $vars ? $vars : $this->getVarsFromSegment($segment);
-        if (is_array($vars) && !empty($vars)) {
+        $vars = $vars ?: $this->getVarsFromSegment($segment);
+        if (is_array($vars) && $vars !== []) {
             foreach ($vars as $key => $value) {
                 if (! in_array($key, self::ALLOWED_FILTER_KEYS, true) || ! is_string($value)) {
                     unset($vars[$key]);
@@ -350,7 +344,7 @@ class GoogleShoppingFeedController extends DownloadFile
 
     protected static function get_params_as_string_for_file_name(array $vars): string
     {
-        if (!empty($vars)) {
+        if ($vars !== []) {
             $stringArray = [];
             foreach ($vars as $key => $value) {
                 $stringArray[] = $key .static::FILE_GET_VAR_GLUE_INNER. preg_replace('/[^A-Za-z0-9._-]+/', '', $value);

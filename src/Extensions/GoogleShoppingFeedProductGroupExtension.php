@@ -2,15 +2,15 @@
 
 namespace Sunnysideup\EcommerceGoogleShoppingFeed\Extensions;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\TextField;
-use SilverStripe\ORM\DataExtension;
 
 /**
- * @property \Sunnysideup\Ecommerce\Pages\ProductGroup|\Sunnysideup\EcommerceGoogleShoppingFeed\Extensions\GoogleShoppingFeedProductGroupExtension $owner
+ * @property \Sunnysideup\Ecommerce\Pages\ProductGroup|GoogleShoppingFeedProductGroupExtension $owner
  * @property string $GoogleProductCategoryOverride
  */
-class GoogleShoppingFeedProductGroupExtension extends DataExtension
+class GoogleShoppingFeedProductGroupExtension extends Extension
 {
     private static $db = [
         'GoogleProductCategoryOverride' => 'Varchar(255)',

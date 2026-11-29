@@ -4,7 +4,6 @@ namespace Sunnysideup\EcommerceGoogleShoppingFeed\Api;
 
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
-use SilverStripe\ORM\FieldType\DBField;
 use Sunnysideup\Ecommerce\Api\ProductCollection;
 use Sunnysideup\Ecommerce\Model\Config\EcommerceDBConfig;
 use Sunnysideup\Ecommerce\Model\Money\EcommerceCurrency;

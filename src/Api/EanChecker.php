@@ -15,7 +15,7 @@ class EanChecker
         }
         try {
             $gtin = Factory::create($ean);
-        } catch (NonNormalizable $e) {
+        } catch (NonNormalizable) {
             return false;
         }
         if ($returnAsObject) {

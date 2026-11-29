@@ -2,16 +2,16 @@
 
 namespace Sunnysideup\EcommerceGoogleShoppingFeed\Extensions;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\CurrencyField;
 use SilverStripe\Forms\FieldList;
-use SilverStripe\ORM\DataExtension;
 
 /**
  * Class \Sunnysideup\EcommerceGoogleShoppingFeed\Extensions\GoogleShoppingFeedExtension
  *
- * @property \Sunnysideup\Ecommerce\Model\Config\EcommerceDBConfig|\Sunnysideup\EcommerceGoogleShoppingFeed\Extensions\GoogleShoppingFeedExtensionConfig $owner
+ * @property \Sunnysideup\Ecommerce\Model\Config\EcommerceDBConfig|GoogleShoppingFeedExtensionConfig $owner
  */
-class GoogleShoppingFeedExtensionConfig extends DataExtension
+class GoogleShoppingFeedExtensionConfig extends Extension
 {
     /**
      * @var array

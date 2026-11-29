@@ -22,10 +22,12 @@ class GoogleProductCategory extends DataObject
         'GoogleID' => 'Int',
         'Title' => 'Varchar(255)',
     ];
+
     private static $summary_fields = [
         'GoogleID' => 'Google ID',
         'Title' => 'Title',
     ];
+
     private static $indexes = [
         'GoogleID' => [
             'type' => 'unique',
@@ -73,7 +75,7 @@ class GoogleProductCategory extends DataObject
     {
         // Get a list of Google Categories from the
         // product file.
-        $file = dirname(__FILE__) . $this->config()->get('relative_path_to_google_categories_file');
+        $file = __DIR__ . $this->config()->get('relative_path_to_google_categories_file');
         $fopen = fopen($file, 'r');
         $fread = fread($fopen, filesize($file));
         fclose($fopen);
@@ -112,6 +114,7 @@ class GoogleProductCategory extends DataObject
         $this->fixID();
 
     }
+
     #[Override]
     public function onAfterWrite()
     {
