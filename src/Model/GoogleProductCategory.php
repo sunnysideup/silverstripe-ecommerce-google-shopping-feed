@@ -106,7 +106,7 @@ class GoogleProductCategory extends DataObject
     }
 
     #[Override]
-    public function onBeforeWrite()
+    protected function onBeforeWrite()
     {
         $this->fixID();
         parent::onBeforeWrite();
@@ -115,7 +115,7 @@ class GoogleProductCategory extends DataObject
     }
 
     #[Override]
-    public function onAfterWrite()
+    protected function onAfterWrite()
     {
         $this->fixID();
         parent::onAfterWrite();
