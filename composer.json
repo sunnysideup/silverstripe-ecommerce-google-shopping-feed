@@ -23,6 +23,8 @@
         }
     ],
     "require": {
+        "php": "^8.3",
+        "silverstripe/framework": "^6",
         "sunnysideup/ecommerce": "^33.0",
         "sunnysideup/download": "dev-main",
         "tractorcow/silverstripe-autocomplete": "dev-master",

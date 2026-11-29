@@ -202,15 +202,14 @@ class GoogleShoppingFeedController extends DownloadFile
     {
         if ($this->useTemplate) {
             return parent::getFileData();
-        } else {
-            $fileName = $this->getFileName();
-            $this->throttleNewFiles($fileName);
-            return CachedDownload::inst($fileName, $this->getTitle())
-                ->getData(
-                    fn() => $this->getDataAsXMLInner($this->getRawDataForGoogleShoppingFeed()),
-                    $fileName,
-                );
         }
+        $fileName = $this->getFileName();
+        $this->throttleNewFiles($fileName);
+        return CachedDownload::inst($fileName, $this->getTitle())
+            ->getData(
+                fn() => $this->getDataAsXMLInner($this->getRawDataForGoogleShoppingFeed()),
+                $fileName,
+            );
     }
 
     private function getDataProviderAPI(): ProductCollectionForGoogleShoppingFeed

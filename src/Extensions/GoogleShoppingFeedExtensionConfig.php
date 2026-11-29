@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Sunnysideup\EcommerceGoogleShoppingFeed\Extensions;
 
 use SilverStripe\Core\Extension;
-use Sunnysideup\Ecommerce\Pages\Product;
 use SilverStripe\Forms\CurrencyField;
 use SilverStripe\Forms\FieldList;
 
