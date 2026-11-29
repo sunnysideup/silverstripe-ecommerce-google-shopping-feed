@@ -8,16 +8,11 @@ use SilverStripe\Core\Extension;
 use Sunnysideup\Ecommerce\Pages\Product;
 use SilverStripe\Forms\CurrencyField;
 use SilverStripe\Forms\FieldList;
-use Sunnysideup\EcommerceGoogleShoppingFeed\Model\GoogleProductCategory;
 
 /**
  * Class \Sunnysideup\EcommerceGoogleShoppingFeed\Extensions\GoogleShoppingFeedExtension
  *
- * @property Product|GoogleShoppingFeedExtension $owner
- * @property bool $HideFromShoppingFeed
- * @property string $MPN
- * @property int $GoogleProductCategoryID
- * @method GoogleProductCategory GoogleProductCategory()
+ * @property \Sunnysideup\Ecommerce\Model\Config\EcommerceDBConfig|GoogleShoppingFeedExtensionConfig $owner
  */
 class GoogleShoppingFeedExtensionConfig extends Extension
 {

@@ -5,7 +5,6 @@ namespace Sunnysideup\EcommerceGoogleShoppingFeed\Api;
 use Override;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
-use SilverStripe\ORM\FieldType\DBField;
 use Sunnysideup\Ecommerce\Api\ProductCollection;
 use Sunnysideup\Ecommerce\Model\Config\EcommerceDBConfig;
 use Sunnysideup\Ecommerce\Model\Money\EcommerceCurrency;
@@ -23,7 +22,7 @@ class ProductCollectionForGoogleShoppingFeed extends ProductCollection
     {
         $this->defaultImageLink = EcommerceDBConfig::current_ecommerce_db_config()->DefaultProductImage()->Link();
         $this->baseURL = Director::absoluteBaseURL();
-        $this->assetsUrl = Director::baseURL() . 'assets/';
+        $this->assetsUrl = Controller::join_links($this->baseURL, ASSETS_DIR);
     }
 
     public function getArrayFull(string|array|null $where = ''): array
@@ -138,7 +137,7 @@ class ProductCollectionForGoogleShoppingFeed extends ProductCollection
         return $array;
     }
 
-    private function standardiseToArray(array|string|null $where = ''): array
+    protected function standardiseToArray(array|string|null $where = ''): array
     {
         if (! is_array($where)) {
             $where = [$where];
@@ -156,18 +155,5 @@ class ProductCollectionForGoogleShoppingFeed extends ProductCollection
     protected function buildLimit(): string
     {
         return (Director::isDev() ? 'LIMIT 100' : '');
-    }
-
-    protected function htmlToCleanText(string $s): string
-    {
-        if ($s === '' || $s === '0') {
-            return '';
-        }
-
-        $s = strip_tags($s);
-        $s = DBField::create_field('Varchar', $s)->LimitCharactersToClosestWord(300, true);
-        $s = preg_replace('/[^a-zA-Z0-9\s]/', ' ', (string) $s);
-        $s = preg_replace('/\s+/', ' ', (string) $s);
-        return trim((string) $s);
     }
 }

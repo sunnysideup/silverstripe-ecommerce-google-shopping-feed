@@ -9,8 +9,6 @@ use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\TextField;
 use Sunnysideup\EcommerceGoogleShoppingFeed\Api\ProductCollectionForGoogleShoppingFeed;
-use Sunnysideup\EcommerceGoogleShoppingFeed\Model\GoogleProductCategory;
-use TractorCow\AutoComplete\AutoCompleteField;
 
 /**
  * Class \Sunnysideup\EcommerceGoogleShoppingFeed\Extensions\GoogleShoppingFeedExtension
@@ -18,8 +16,6 @@ use TractorCow\AutoComplete\AutoCompleteField;
  * @property Product|GoogleShoppingFeedExtension $owner
  * @property bool $HideFromShoppingFeed
  * @property string $MPN
- * @property int $GoogleProductCategoryID
- * @method GoogleProductCategory GoogleProductCategory()
  */
 class GoogleShoppingFeedExtension extends Extension
 {
@@ -29,10 +25,6 @@ class GoogleShoppingFeedExtension extends Extension
     private static $db = [
         'HideFromShoppingFeed' => 'Boolean',
         'MPN' => 'Varchar(255)',
-    ];
-
-    private static $has_one = [
-        'GoogleProductCategory' => GoogleProductCategory::class,
     ];
 
     private static $field_labels = [
@@ -49,13 +41,6 @@ class GoogleShoppingFeedExtension extends Extension
             [
                 CheckboxField::create('HideFromShoppingFeed'),
                 TextField::create('MPN', 'MPN / SKU'),
-                AutoCompleteField::create(
-                    'GoogleProductCategoryID',
-                    $this->getOwner()->fieldLabel('GoogleProductCategory'),
-                    '',
-                    GoogleProductCategory::class,
-                    'Title'
-                ),
             ]
         );
     }
