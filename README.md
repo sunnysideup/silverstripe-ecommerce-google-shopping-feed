@@ -8,13 +8,23 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/ecommerce-google-shopping-feed/d/monthly)](https://packagist.org/packages/sunnysideup/ecommerce-google-shopping-feed)
 
 
-## Documentation
+## TL;DR
 
+### also see Google Shopping Feed for more details: https://support.google.com/merchants/answer/7052112?hl=en
 
+### to customise:
 
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/ecommerce-google-shopping-feed/classes.xhtml)
+```yml
+Sunnysideup\EcommerceGoogleShoppingFeed\Controllers\GoogleShoppingFeedController:
+    dependencies:
+        dataProviderAPI: '%$App\Provider\CustomGoogleShoppingFeedController'
+        # ============= OR ================
+        dataProviderAPI: '%$GoogleShoppingFeedDataProviderAPI'
+
+SilverStripe\Core\Injector\Injector:
+    GoogleShoppingFeedDataProviderAPI:
+        class: App\Provider\CustomGoogleShoppingFeedController
+```
 
 
 ## Requirements
