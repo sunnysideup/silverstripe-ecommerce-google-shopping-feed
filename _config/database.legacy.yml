@@ -1,4 +1,4 @@
-# SilverStripe\ORM\DatabaseAdmin:
+# SilverStripe\Dev\Command\DbBuild:
 #   classname_value_remapping:
 #     XMLGoogleShoppingFeedController: Sunnysideup\EcommerceGoogleShoppingFeed\Controllers\XMLGoogleShoppingFeedController
 #     GoogleShoppingFeedController: Sunnysideup\EcommerceGoogleShoppingFeed\Controllers\GoogleShoppingFeedController
